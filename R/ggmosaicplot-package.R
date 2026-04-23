@@ -4,5 +4,6 @@
 #' proper ggplot2 layer. A pure recursive layout algorithm is decoupled
 #' from the ggproto wrapper so both can be used independently.
 #'
+#' @importFrom grid unit
 #' @keywords internal
 "_PACKAGE"
