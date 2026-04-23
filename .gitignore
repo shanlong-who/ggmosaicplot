@@ -1,0 +1,25 @@
+.Rproj.user/
+.Rhistory
+.RData
+.RDataTmp
+.Ruserdata
+.Renviron
+*.Rproj
+
+*-Ex.R
+/*.tar.gz
+/*.Rcheck/
+
+vignettes/*.html
+vignettes/*.pdf
+
+*_cache/
+/cache/
+*.utf8.md
+*.knit.md
+
+docs/
+inst/doc/
+
+# Claude Code local scratch
+.claude/
