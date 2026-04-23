@@ -23,7 +23,7 @@ Read it in full at the start of every session.
 ## Current Status
 
 - [x] Phase 0: Scaffold
-- [ ] Phase 1: Layout algorithm
+- [x] Phase 1: Layout algorithm
 - [ ] Phase 2: ggproto integration
 - [ ] Phase 3: Convenience API
 - [ ] Phase 4: Docs & vignette
