@@ -26,7 +26,7 @@ Read it in full at the start of every session.
 - [x] Phase 1: Layout algorithm
 - [x] Phase 2: ggproto integration
 - [x] Phase 3: Convenience API
-- [ ] Phase 4: Docs & vignette
+- [x] Phase 4: Docs & vignette
 
 ---
 

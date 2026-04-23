@@ -1,0 +1,84 @@
+---
+title: "Getting Started with ggmosaicplot"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting Started with ggmosaicplot}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 6,
+  fig.height = 4
+)
+```
+
+## Introduction
+
+A mosaic plot displays the joint distribution of categorical variables
+as a nested rectangle layout, with each cell's area proportional to its
+count in a contingency table. `ggmosaicplot` provides this as a
+first-class ggplot2 layer (`geom_mosaic()`), so mosaic plots compose
+with the rest of the ggplot2 grammar — facets, scales, themes, and
+labels.
+
+## Quick start with `ggmosaic()`
+
+The fastest way is the `ggmosaic()` convenience function. Pass a base R
+table and it uses every named dimension:
+
+```{r}
+library(ggmosaicplot)
+
+ggmosaic(Titanic, fill = Survived)
+```
+
+If your data is already a long-form data frame, name the partition
+variables explicitly and supply the count column via `weight`:
+
+```{r}
+df <- as.data.frame(Titanic)
+ggmosaic(df, Class, Sex, weight = Freq, fill = Survived)
+```
+
+## Full control with `geom_mosaic()` and `product()`
+
+For everything the convenience wrapper hides, drop down to the ggplot2
+layer. `product()` declares the variables that define the mosaic
+partition; each argument becomes one nested dimension, outermost first.
+
+```{r}
+library(ggplot2)
+
+df <- as.data.frame(Titanic)
+ggplot(df) +
+  geom_mosaic(aes(x = product(Class, Sex, Age),
+                  weight = Freq, fill = Survived))
+```
+
+A variable mapped to `fill` that is *not* one of the `product()`
+variables is appended as the innermost dimension; if it *is* in
+`product()`, it simply colours the existing cells without adding a
+split.
+
+## Integration with ggplot2
+
+Because `geom_mosaic()` is a plain ggplot2 layer, it composes with the
+rest of the grammar:
+
+```{r}
+ggplot(df) +
+  geom_mosaic(aes(x = product(Class, Sex),
+                  weight = Freq, fill = Survived)) +
+  facet_wrap(~ Age) +
+  scale_fill_manual(values = c(No = "grey70", Yes = "steelblue")) +
+  theme_minimal() +
+  labs(title = "Titanic survival by Class × Sex, faceted by Age",
+       x = NULL, y = NULL)
+```
+
+Other standard pieces — `coord_*`, `theme()`, `guides()`, additional
+layers — work the same way.

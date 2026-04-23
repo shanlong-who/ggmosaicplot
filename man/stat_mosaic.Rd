@@ -45,6 +45,13 @@ constructor — in most cases use [geom_mosaic()] instead, which wraps
 }
 }
 
+\examples{
+df <- as.data.frame(Titanic)
+ggplot2::ggplot(df) +
+  stat_mosaic(ggplot2::aes(x = product(Class, Sex),
+                           weight = Freq, fill = Survived))
+
+}
 \seealso{
 [geom_mosaic()], [product()]
 }

@@ -29,6 +29,12 @@
 #'
 #' @return A `ggplot2::Layer` object.
 #'
+#' @examples
+#' df <- as.data.frame(Titanic)
+#' ggplot2::ggplot(df) +
+#'   stat_mosaic(ggplot2::aes(x = product(Class, Sex),
+#'                            weight = Freq, fill = Survived))
+#'
 #' @seealso [geom_mosaic()], [product()]
 #' @export
 stat_mosaic <- function(mapping = NULL, data = NULL, geom = "rect",
